@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Nexus — Social Feed</title>
+    <link href="https://fonts.googleapis.com/css2?family=Clash+Display:wght@400;500;600;700&family=Syne:wght@400;600;700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- AUTH -->
+<div id="auth-screen">
+  <div class="auth-box">
+    <div class="auth-logo">Nexus</div>
+    <div class="auth-tagline">Connect. Share. Vibe.</div>
+
+    <div class="auth-tabs">
+      <button class="auth-tab active" onclick="switchTab('login')">Login</button>
+      <button class="auth-tab" onclick="switchTab('signup')">Sign Up</button>
+    </div>
+
+    <!-- Login -->
+    <div id="login-form">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="login-username" placeholder="your_username" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="login-password" placeholder="••••••••" />
+      </div>
+      <button class="auth-btn" onclick="login()">Enter Nexus →</button>
+    </div>
+
+    <!-- Signup -->
+    <div id="signup-form" style="display:none;">
+      <div class="form-group">
+        <label>Username</label>
+        <input type="text" id="signup-username" placeholder="your_username" />
+      </div>
+      <div class="form-group">
+        <label>Email</label>
+        <input type="email" id="signup-email" placeholder="you@email.com" />
+      </div>
+      <div class="form-group">
+        <label>Password</label>
+        <input type="password" id="signup-password" placeholder="min 6 chars" />
+      </div>
+      <button class="auth-btn" onclick="signup()">Create Account →</button>
+    </div>
+
+    <div class="auth-error" id="auth-error"></div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="app">
+  <div class="layout">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+      <div class="logo">Nexus</div>
+      <button class="nav-item active"><span class="icon">🏠</span> Home</button>
+      <button class="nav-item"><span class="icon">🔍</span> Explore</button>
+      <button class="nav-item"><span class="icon">🔔</span> Notifications</button>
+      <button class="nav-item"><span class="icon">👤</span> Profile</button>
+      <button class="nav-item"><span class="icon">🔖</span> Bookmarks</button>
+      <button class="nav-item"><span class="icon">⚙️</span> Settings</button>
+
+      <div class="user-card">
+        <div class="user-avatar-sm av-purple" id="sidebar-avatar"></div>
+        <div class="user-info-sm">
+          <div class="user-name-sm" id="sidebar-name"></div>
+          <div class="user-handle-sm" id="sidebar-handle"></div>
+        </div>
+        <button class="logout-btn" onclick="logout()" title="Logout">↩</button>
+      </div>
+    </aside>
+
+    <!-- FEED -->
+    <main class="feed-col">
+      <div class="feed-header">
+        <span>✦</span> Community Feed
+      </div>
+
+      <!-- Compose -->
+      <div class="compose-box">
+        <div class="compose-top">
+          <div class="compose-avatar av-purple" id="compose-avatar"></div>
+          <textarea class="compose-textarea" id="compose-text" placeholder="What's on your mind?" maxlength="280" oninput="updateCharCount()"></textarea>
+        </div>
+        <div class="compose-bottom">
+          <span class="char-count" id="char-count">0 / 280</span>
+          <button class="post-btn" id="post-btn" onclick="createPost()" disabled>Share Post</button>
+        </div>
+      </div>
+
+      <!-- Posts -->
+      <div id="posts-container">
+        <div class="empty-state">
+          <div class="empty-icon">🌐</div>
+          <p>No posts yet. Be the first to share!</p>
+        </div>
+      </div>
+    </main>
+
+    <!-- RIGHT PANEL -->
+    <aside class="right-panel">
+      <div class="widget">
+        <div class="widget-title">🔥 Trending</div>
+        <div class="trending-item">
+          <div class="trending-num">1</div>
+          <div>
+            <div class="trending-text">#WebDev2025</div>
+            <div class="trending-count">2.4k posts</div>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">2</div>
+          <div>
+            <div class="trending-text">#MERNStack</div>
+            <div class="trending-count">1.8k posts</div>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">3</div>
+          <div>
+            <div class="trending-text">#React</div>
+            <div class="trending-count">1.2k posts</div>
+          </div>
+        </div>
+        <div class="trending-item">
+          <div class="trending-num">4</div>
+          <div>
+            <div class="trending-text">#ChandigarhUni</div>
+            <div class="trending-count">940 posts</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="widget">
+        <div class="widget-title">👥 Suggested</div>
+        <div id="suggest-list"></div>
+      </div>
+    </aside>
+
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div class="toast-container" id="toasts"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
